@@ -1,0 +1,15 @@
+{
+  "files": {
+    "main.css": "/scoreboard-demo/static/css/main.3e71f3ea.css",
+    "main.js": "/scoreboard-demo/static/js/main.ea9f5295.js",
+    "static/js/787.d69c79d2.chunk.js": "/scoreboard-demo/static/js/787.d69c79d2.chunk.js",
+    "index.html": "/scoreboard-demo/index.html",
+    "main.3e71f3ea.css.map": "/scoreboard-demo/static/css/main.3e71f3ea.css.map",
+    "main.ea9f5295.js.map": "/scoreboard-demo/static/js/main.ea9f5295.js.map",
+    "787.d69c79d2.chunk.js.map": "/scoreboard-demo/static/js/787.d69c79d2.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.3e71f3ea.css",
+    "static/js/main.ea9f5295.js"
+  ]
+}
