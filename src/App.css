@@ -1,0 +1,223 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+body {
+  font-family: 'Arial Black', Arial, sans-serif;
+  overflow: hidden;
+  background: #1a1a1a;
+}
+
+/* ── Layout ───────────────────────────────────────────── */
+.app {
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+  background: #1a1a1a;
+}
+.app.portrait  { flex-direction: column; }
+.app.landscape { flex-direction: row; }
+
+/* ── Team panel ───────────────────────────────────────── */
+.team-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 2.5vh, 32px);
+  padding: clamp(12px, 2vw, 32px);
+  background: #222;
+}
+
+
+/* ── Score area (clickable) ───────────────────────────── */
+.score-area {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  touch-action: none;
+}
+
+/* ── Hints ────────────────────────────────────────────── */
+.hint {
+  color: var(--color);
+  font-size: clamp(1rem, 2.5vw, 1.6rem);
+  opacity: 0.4;
+  line-height: 1;
+  padding: clamp(4px, 1vh, 12px) 0;
+  transition: opacity 0.2s;
+}
+.score-area:hover .hint { opacity: 0.8; }
+
+/* ── Flip card ────────────────────────────────────────── */
+.flip-card {
+  position: relative;
+  width: clamp(200px, 75vw, 420px);
+  height: clamp(180px, 65vw, 380px);
+  perspective: 800px;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow:
+    0 2px 0 rgba(0,0,0,0.6),
+    0 8px 32px rgba(0,0,0,0.6),
+    inset 0 1px 0 rgba(255,255,255,0.05);
+}
+
+@media (orientation: landscape) {
+  .flip-card {
+    width: clamp(150px, 72vh, 480px);
+    height: clamp(130px, 64vh, 430px);
+  }
+}
+
+/* Center line */
+.flip-card::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0;
+  top: 50%;
+  height: 3px;
+  background: #1a1a1a;
+  z-index: 10;
+}
+
+/* Static halves */
+.half {
+  position: absolute;
+  left: 0; right: 0;
+  height: 50%;
+  overflow: hidden;
+}
+.top-half {
+  top: 0;
+  border-radius: 16px 16px 0 0;
+  background: linear-gradient(to bottom, #ddd8d0, #ccc7be);
+}
+.bottom-half {
+  bottom: 0;
+  border-radius: 0 0 16px 16px;
+  background: linear-gradient(to bottom, #c5c0b8, #bfbab2);
+}
+
+/* Full-height inner div so number renders centered across the whole card */
+.half-inner {
+  position: absolute;
+  left: 0; right: 0;
+  height: 200%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.top-half    .half-inner { top: 0; }
+.bottom-half .half-inner { bottom: 0; }
+
+.score-num {
+  font-size: clamp(144px, 52vw, 304px);
+  font-weight: 900;
+  color: #1a1a1a;
+  line-height: 1;
+}
+
+@media (orientation: landscape) {
+  .score-num {
+    font-size: clamp(100px, 50vh, 344px);
+  }
+}
+
+/* ── Animated flaps ───────────────────────────────────── */
+.flap {
+  position: absolute;
+  left: 0; right: 0;
+  height: 50%;
+  overflow: hidden;
+  z-index: 5;
+  backface-visibility: hidden;
+}
+
+.flap-top {
+  top: 0;
+  transform-origin: center bottom;
+  background: linear-gradient(to bottom, #ddd8d0, #ccc7be);
+  border-radius: 16px 16px 0 0;
+}
+.flap-top .half-inner { top: 0; }
+
+.flap-bottom {
+  bottom: 0;
+  transform-origin: center top;
+  background: linear-gradient(to bottom, #c5c0b8, #bfbab2);
+  border-radius: 0 0 16px 16px;
+}
+.flap-bottom .half-inner { bottom: 0; }
+
+/* Going up (+1): top folds down away, bottom unfolds in from below */
+.flap-top.fold-down {
+  animation: foldDown 0.22s ease-in forwards;
+}
+.flap-bottom.unfold-down {
+  transform: rotateX(-90deg);
+  animation: unfoldDown 0.22s ease-out 0.18s forwards;
+}
+
+@keyframes foldDown {
+  from { transform: rotateX(0deg); }
+  to   { transform: rotateX(90deg); }
+}
+@keyframes unfoldDown {
+  from { transform: rotateX(-90deg); }
+  to   { transform: rotateX(0deg); }
+}
+
+/* Going down (-1): bottom folds up away, top unfolds in from above */
+.flap-top.unfold-up {
+  transform: rotateX(90deg);
+  animation: unfoldUp 0.22s ease-out 0.18s forwards;
+}
+.flap-bottom.fold-up {
+  animation: foldUp 0.22s ease-in forwards;
+}
+
+@keyframes foldUp {
+  from { transform: rotateX(0deg); }
+  to   { transform: rotateX(-90deg); }
+}
+@keyframes unfoldUp {
+  from { transform: rotateX(90deg); }
+  to   { transform: rotateX(0deg); }
+}
+
+/* ── Divider ──────────────────────────────────────────── */
+.divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #111;
+  z-index: 10;
+}
+.app.portrait  .divider { width: 100%; height: 56px; }
+.app.landscape .divider { width: 56px; height: 100%; }
+
+.reset-btn {
+  background: transparent;
+  border: 2px solid rgba(255,255,255,0.2);
+  color: rgba(255,255,255,0.5);
+  font-size: clamp(0.8rem, 1.8vw, 1rem);
+  font-weight: bold;
+  padding: 8px 20px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+  white-space: nowrap;
+  font-family: inherit;
+}
+.reset-btn:hover {
+  border-color: rgba(255,255,255,0.5);
+  color: rgba(255,255,255,0.9);
+}
